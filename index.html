@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--judul tab browser -->
+  <title>NEXUS — Tim Developer Kampus | Portfolio</title>
+  <meta name="description" content="Portfolio tim NEXUS — kumpulan mahasiswa yang membangun produk digital. Studi kasus workshop Git & GitHub 101." />
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Styling utama. Semua warna & animasi ada di sini. -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!--TERAPKAN TEMA SEBELUM HALAMAN DIGAMBAR-->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("nexus-theme");
+        var theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        // localStorage bisa diblokir (mode privat) — pakai tema gelap
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--violet" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+
+  <!-- Kursor kustom-->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Progress bar scroll di paling atas -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!--NAVBAR-->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+
+      <!-- Logo-->
+      <a href="#hero" class="logo" aria-label="NEXUS — kembali ke atas">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">NEXUS</span>
+      </a>
+
+      <!-- Menu desktop -->
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#hero" class="nav-links__item is-active">Beranda</a>
+        <a href="#about" class="nav-links__item">Tentang</a>
+        <a href="#team" class="nav-links__item">Tim</a>
+        <a href="#projects" class="nav-links__item">Proyek</a>
+        <a href="#contact" class="nav-links__item">Kontak</a>
+      </nav>
+
+      <!-- Tombol ajakan di kanan navbar -->
+      <a href="#contact" class="btn btn--ghost btn--sm navbar__cta">Hubungi Kami</a>
+
+      <!-- Tombol ganti tema terang/gelap -->
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Ganti ke tema terang"
+        title="Ganti tema terang/gelap"
+      >
+        <!-- Ikon matahari-->
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke-linecap="round" />
+        </svg>
+        <!-- Ikon bulan-->
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <!-- Tombol hamburger untuk mobile -->
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!--HERO SECTION-->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+
+        <div class="hero__content">
+          <!-- Label kecil di atas judul -->
+          <span class="pill reveal" data-reveal-delay="0">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Workshop Git &amp; GitHub 101
+          </span>
+
+          <!--Judul utama.-->
+          <h1 class="hero__title reveal" data-reveal-delay="80">
+            Kami Bangun
+            <span class="text-gradient">Masa Depan</span>
+            <br />
+            Lewat Kode.
+          </h1>
+
+          <!-- Deskripsi singkat -->
+          <p class="hero__desc reveal" data-reveal-delay="160">
+            NEXUS adalah tim mahasiswa yang merancang dan membangun produk digital
+            dari nol. Setiap anggota punya peran, setiap commit punya cerita —
+            dan website ini adalah buktinya.
+          </p>
+
+          <!-- Tombol aksi -->
+          <div class="hero__actions reveal" data-reveal-delay="240">
+            <a href="#team" class="btn btn--primary">
+              Kenali Tim Kami
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn--ghost">Lihat Proyek</a>
+          </div>
+
+          <!-- Statistik kecil: membangun kredibilitas -->
+          <div class="hero__stats reveal" data-reveal-delay="320">
+            <div class="stat">
+              <span class="stat__value" data-count="6">0</span>
+              <span class="stat__label">Anggota</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" data-count="14">0</span>
+              <span class="stat__label">Proyek</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" data-count="2400" data-suffix="+">0</span>
+              <span class="stat__label">Commit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual kanan: kartu kode yang melayang (floating) -->
+        <div class="hero__visual" data-parallax="0.06" aria-hidden="true">
+          <div class="code-card" data-tilt>
+            <!-- Bar jendela ala editor kode -->
+            <div class="code-card__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="code-card__file">team.js</span>
+            </div>
+            <pre class="code-card__body"><code><span class="tok-key">const</span> <span class="tok-var">tim</span> = {
+  <span class="tok-prop">nama</span>: <span class="tok-str">"NEXUS"</span>,
+  <span class="tok-prop">kampus</span>: <span class="tok-str">"Teknik Informatika"</span>,
+  <span class="tok-prop">misi</span>: <span class="tok-str">"Belajar sambil membangun"</span>,
+  <span class="tok-prop">stack</span>: [<span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>, <span class="tok-str">"JS"</span>],
+  <span class="tok-prop">git</span>: {
+    <span class="tok-prop">branch</span>: <span class="tok-str">"main"</span>,
+    <span class="tok-prop">status</span>: <span class="tok-str">"clean"</span>,
+  },
+};
+
+<span class="tok-fn">deploy</span>(<span class="tok-var">tim</span>); <span class="tok-com">// 🚀 live</span></code></pre>
+          </div>
+
+          <!-- Chip kecil yang mengambang di sekitar kartu kode -->
+          <div class="float-chip float-chip--1">⚡ &nbsp;Fast</div>
+          <div class="float-chip float-chip--2">🎯 &nbsp;Pixel Perfect</div>
+          <div class="float-chip float-chip--3">🌱 &nbsp;Open Source</div>
+        </div>
+
+      </div>
+
+      <!-- Petunjuk scroll ke bawah -->
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scroll-hint__line"></span>
+      </div>
+    </section>
+
+    <!-- SECTION TIM-->
+    <section class="section" id="team">
+      <div class="container">
+
+        <div class="section__head">
+          <span class="pill reveal">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Our Team
+          </span>
+          <h2 class="section__title reveal" data-reveal-delay="60">
+            Orang-Orang di Balik <span class="text-gradient">NEXUS</span>
+          </h2>
+          <p class="section__desc reveal" data-reveal-delay="120">
+            Enam kepala, satu tujuan. Klik kartu untuk melihat peran dan keahlian
+            masing-masing anggota.
+          </p>
+        </div>
+
+        <!-- Grid kartu anggota. Diisi oleh JavaScript dari data di script.js -->
+        <div class="team-grid" id="teamGrid">
+          <!-- Kartu anggota akan di-render di sini oleh renderTeam() -->
+        </div>
+
+        <!-- Catatan kecil untuk peserta workshop -->
+        <p class="hint reveal">
+          💡 <strong>Untuk peserta:</strong> buka <code>script.js</code>, edit array
+          <code>teamMembers</code>, lalu <code>git commit</code> perubahanmu.
+        </p>
+
+      </div>
+    </section>
+
+    <!--SECTION TENTANG -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+
+        <div class="section__head">
+          <span class="pill reveal">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Tentang Kami
+          </span>
+          <h2 class="section__title reveal" data-reveal-delay="60">
+            Bukan Sekadar <span class="text-gradient">Tugas Kelompok</span>
+          </h2>
+          <p class="section__desc reveal" data-reveal-delay="120">
+            NEXUS terbentuk tahun 2023 dari kebiasaan sederhana: berkumpul di
+            lab setelah jam kuliah, saling me-review kode, dan tidak pulang
+            sebelum build-nya hijau.
+          </p>
+        </div>
+
+        <!-- Dua kolom: cerita di kiri, angka di kanan -->
+        <div class="about">
+
+          <div class="about__story reveal">
+            <p>
+              Awalnya kami hanya empat orang yang ikut lomba hackathon kampus.
+              Kalah, tapi pulang membawa satu pelajaran: kerja tim yang rapi
+              mengalahkan individu yang pintar sendirian.
+            </p>
+            <p>
+              Sekarang tim berkembang jadi enam orang dengan peran yang jelas —
+              dari desain, frontend, backend, data, hingga dokumentasi. Semua
+              kode masuk lewat <em>pull request</em>, semua keputusan dicatat,
+              dan setiap anggota punya hak yang sama untuk berpendapat.
+            </p>
+            <p>
+              Website ini sendiri adalah studi kasus workshop
+              <strong>Git &amp; GitHub 101</strong>. Setiap profil anggota
+              ditambahkan lewat satu commit — supaya peserta bisa melihat
+              bagaimana riwayat Git bercerita tentang proses kerja sebuah tim.
+            </p>
+          </div>
+
+          <div class="about__stats reveal" data-reveal-delay="120">
+            <div class="about__stat">
+              <span class="about__stat-value" data-count="2023" data-plain="true">0</span>
+              <span class="about__stat-label">Tahun berdiri</span>
+            </div>
+            <div class="about__stat">
+              <span class="about__stat-value" data-count="6">0</span>
+              <span class="about__stat-label">Anggota aktif</span>
+            </div>
+            <div class="about__stat">
+              <span class="about__stat-value" data-count="14">0</span>
+              <span class="about__stat-label">Proyek selesai</span>
+            </div>
+            <div class="about__stat">
+              <span class="about__stat-value" data-count="3">0</span>
+              <span class="about__stat-label">Juara lomba</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tiga pilar cara kerja -->
+        <div class="pillars">
+          <div class="pillar reveal">
+            <span class="pillar__icon" aria-hidden="true">①</span>
+            <h3 class="pillar__title">Satu orang, satu peran</h3>
+            <p class="pillar__desc">
+              Setiap anggota punya tanggung jawab utama yang jelas. Tidak ada
+              pekerjaan yang menggantung karena "dikira orang lain sudah
+              mengerjakan".
+            </p>
+          </div>
+          <div class="pillar reveal" data-reveal-delay="80">
+            <span class="pillar__icon" aria-hidden="true">②</span>
+            <h3 class="pillar__title">Review sebelum gabung</h3>
+            <p class="pillar__desc">
+              Tidak ada kode yang masuk ke <code>main</code> tanpa dibaca
+              anggota lain. Review bukan untuk mencari kesalahan, tapi untuk
+              berbagi konteks.
+            </p>
+          </div>
+          <div class="pillar reveal" data-reveal-delay="160">
+            <span class="pillar__icon" aria-hidden="true">③</span>
+            <h3 class="pillar__title">Dokumentasi dulu</h3>
+            <p class="pillar__desc">
+              Kalau fitur belum bisa dijelaskan dalam satu paragraf, berarti
+              belum siap dikerjakan. Menulis dulu memaksa kami berpikir jernih.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!--SECTION PROYEK-->
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section__head">
+          <span class="pill reveal">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Portofolio
+          </span>
+          <h2 class="section__title reveal" data-reveal-delay="60">
+            Yang Sudah Kami <span class="text-gradient">Bangun</span>
+          </h2>
+          <p class="section__desc reveal" data-reveal-delay="120">
+            Sebagian besar proyek ini lahir dari tugas kuliah, lomba, dan
+            rasa penasaran di jam 2 pagi.
+          </p>
+        </div>
+
+        <!-- Filter kategori proyek -->
+        <div class="filter reveal" id="projectFilter" role="tablist" aria-label="Filter kategori proyek">
+          <!-- Tombol filter di-generate oleh JavaScript -->
+        </div>
+
+        <!-- Grid proyek -->
+        <div class="project-grid" id="projectGrid">
+          <!-- Kartu proyek di-render di sini oleh renderProjects() -->
+        </div>
+
+      </div>
+    </section>
+
+    <!--SECTION KONTAK-->
+    <section class="section" id="contact">
+      <div class="container contact">
+
+        <div class="contact__info">
+          <span class="pill reveal">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Kontak
+          </span>
+          <h2 class="section__title reveal" data-reveal-delay="60">
+            Punya Ide?<br /><span class="text-gradient">Ayo Ngobrol.</span>
+          </h2>
+          <p class="section__desc reveal" data-reveal-delay="120">
+            Kami terbuka untuk kolaborasi proyek kampus, lomba, atau sekadar
+            bertukar pikiran soal teknologi.
+          </p>
+
+          <!-- Daftar kontak -->
+          <ul class="contact__list reveal" data-reveal-delay="180">
+            <li>
+              <span class="contact__icon" aria-hidden="true">✉</span>
+              <a href="mailto:halo@nexus.dev">halo@nexus.dev</a>
+            </li>
+            <li>
+              <span class="contact__icon" aria-hidden="true">◎</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com/nexus</a>
+            </li>
+            <li>
+              <span class="contact__icon" aria-hidden="true">◈</span>
+              <span>Gedung F, Lantai 3 — Ruang Lab 301</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Form kontak -->
+        <form class="contact__form glass reveal" id="contactForm" data-reveal-delay="120" novalidate>
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama" placeholder="Nama lengkap kamu" required />
+            <span class="field__error" data-error-for="nama"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com" required />
+            <span class="field__error" data-error-for="email"></span>
+          </div>
+
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="4" placeholder="Ceritakan idemu..." required></textarea>
+            <span class="field__error" data-error-for="pesan"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            Kirim Pesan
+          </button>
+
+          <!-- Pesan sukses muncul di sini -->
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!--FOOTER-->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">NEXUS</span>
+      </div>
+      <p class="footer__note">
+        Dibuat dengan HTML, CSS, dan JavaScript murni — tanpa framework.
+        <br />
+        Studi kasus workshop <strong>Git &amp; GitHub 101</strong>.
+      </p>
+      <p class="footer__copy">© <span id="year">2025</span> NEXUS. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <!--MODAL DETAIL ANGGOTA-->
+  <div class="modal" id="memberModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel glass" role="document">
+
+      <button class="modal__close" data-close-modal aria-label="Tutup dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="modal__head">
+        <div class="avatar avatar--lg" id="modalAvatar" aria-hidden="true"></div>
+        <div>
+          <h3 class="modal__name" id="modalName">Nama Anggota</h3>
+          <p class="modal__role" id="modalRole">Role</p>
+        </div>
+      </div>
+
+      <p class="modal__bio" id="modalBio">Bio anggota.</p>
+
+      <div class="modal__section">
+        <h4 class="modal__label">Keahlian</h4>
+        <div class="tags" id="modalSkills"></div>
+      </div>
+
+      <div class="modal__section">
+        <h4 class="modal__label">Temukan di</h4>
+        <div class="modal__socials" id="modalSocials"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!--MODAL DETAIL PROYEK-->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmodalTitle">
+    <div class="modal__backdrop" data-close-project-modal></div>
+    <div class="modal__panel glass modal__panel--wide" role="document">
+
+      <button class="modal__close" data-close-project-modal aria-label="Tutup dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Header-->
+      <div class="pmodal__head">
+        <div class="pmodal__thumb" id="pmodalThumb" aria-hidden="true"></div>
+        <div class="pmodal__headtext">
+          <div class="pmodal__badges">
+            <span class="pmodal__cat" id="pmodalCat">Kategori</span>
+            <span class="pmodal__status" id="pmodalStatus">Status</span>
+          </div>
+          <h3 class="pmodal__title" id="pmodalTitle">Judul Proyek</h3>
+          <p class="pmodal__meta" id="pmodalMeta">Tahun · Durasi</p>
+        </div>
+      </div>
+
+      <!-- Masalah & solusi -->
+      <div class="pmodal__block">
+        <h4 class="modal__label">Masalah</h4>
+        <p class="pmodal__text" id="pmodalProblem"></p>
+      </div>
+
+      <div class="pmodal__block">
+        <h4 class="modal__label">Pendekatan</h4>
+        <p class="pmodal__text" id="pmodalSolution"></p>
+      </div>
+
+      <!--Fitur utama-->
+      <div class="pmodal__block">
+        <h4 class="modal__label">Fitur Utama</h4>
+        <ul class="pmodal__features" id="pmodalFeatures"></ul>
+      </div>
+
+      <!-- Teknologi + penggarap -->
+      <div class="pmodal__block">
+        <h4 class="modal__label">Teknologi</h4>
+        <div class="tags" id="pmodalStack"></div>
+      </div>
+
+      <div class="pmodal__block">
+        <h4 class="modal__label">Dikerjakan oleh</h4>
+        <p class="pmodal__text" id="pmodalRole"></p>
+      </div>
+
+      <!--Tautan-->
+      <a class="btn btn--primary btn--full" id="pmodalLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        Lihat Repositori
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
